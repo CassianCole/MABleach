@@ -4,9 +4,9 @@
             "prefix": "",
             "coordinateMode": "absolute-v1",
             "savedViewport": {
-                "x": 388,
-                "y": 155,
-                "zoom": 0.66
+                "x": -2315,
+                "y": -1274,
+                "zoom": 0.76
             },
             "filename": "my_task.json",
             "version": "v2.1.3"
@@ -21,8 +21,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": -453,
-                "y": 557
+                "x": -626,
+                "y": 248
             }
         }
     },
@@ -52,8 +52,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": -33,
-                "y": 375
+                "x": -206,
+                "y": 66
             }
         }
     },
@@ -108,9 +108,8 @@
                 "template": [
                     "邮件红点.png"
                 ],
-                "green_mask": true,
                 "threshold": [
-                    0.9
+                    0.95
                 ]
             }
         },
@@ -125,8 +124,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 984,
-                "y": 161
+                "x": 982,
+                "y": 169
             }
         }
     },
@@ -149,15 +148,16 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 1500,
+        "post_delay": 1000,
         "next": [
+            "领取邮件背包已满",
             "领取邮件",
             "[JumpBack]恭喜获得"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1280,
-                "y": 176
+                "x": 1275,
+                "y": 186
             }
         }
     },
@@ -326,22 +326,21 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": -32,
-                "y": 734
+                "x": -205,
+                "y": 425
             }
         }
     },
     "主页": {
         "next": [
-            "[JumpBack]领取月卡",
-            "菜单红点",
-            "[JumpBack]惊喜发现",
-            "[JumpBack]恭喜获得"
+            "日常",
+            "刷刻印",
+            "刷体力"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 321,
-                "y": 558
+                "x": 88,
+                "y": 282
             }
         }
     },
@@ -368,8 +367,8 @@
         "post_delay": 1500,
         "$__mpe_code": {
             "position": {
-                "x": -550,
-                "y": 930
+                "x": -715,
+                "y": 486
             }
         }
     },
@@ -397,8 +396,8 @@
         "post_delay": 1500,
         "$__mpe_code": {
             "position": {
-                "x": -556,
-                "y": 1676
+                "x": -724,
+                "y": 1145
             }
         }
     },
@@ -425,8 +424,8 @@
         "post_delay": 1500,
         "$__mpe_code": {
             "position": {
-                "x": -548,
-                "y": 1297
+                "x": -718,
+                "y": 806
             }
         }
     },
@@ -531,6 +530,997 @@
             "position": {
                 "x": 761,
                 "y": -612
+            }
+        }
+    },
+    "日常": {
+        "enabled": false,
+        "inverse": false,
+        "next": [
+            "[JumpBack]领取月卡",
+            "菜单红点",
+            "[JumpBack]惊喜发现",
+            "[JumpBack]恭喜获得"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 377,
+                "y": 334
+            }
+        }
+    },
+    "刷刻印": {
+        "enabled": false,
+        "next": [
+            "战斗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 364,
+                "y": 1339
+            }
+        }
+    },
+    "战斗": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1022,
+                    595,
+                    250,
+                    105
+                ],
+                "expected": [
+                    "战斗"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "试炼",
+            "战斗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 633,
+                "y": 1299
+            }
+        }
+    },
+    "试炼": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1,
+                    625,
+                    1280,
+                    92
+                ],
+                "expected": [
+                    "试炼"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "刻印回廊",
+            "试炼"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 918,
+                "y": 1290
+            }
+        }
+    },
+    "刻印回廊": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    6,
+                    141,
+                    1275,
+                    448
+                ],
+                "expected": [
+                    "刻印回廊"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "刻印回廊消耗",
+            "刻印回廊"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1188,
+                "y": 1290
+            }
+        }
+    },
+    "刻印回廊消耗": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    816,
+                    617,
+                    307,
+                    97
+                ],
+                "template": [
+                    "刻印回廊消耗.png"
+                ],
+                "green_mask": false,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -30,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "刻印回廊消耗",
+            "5倍消耗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1445,
+                "y": 1257
+            }
+        }
+    },
+    "5倍消耗": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    800,
+                    453,
+                    199,
+                    256
+                ],
+                "expected": [
+                    "5倍消耗"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "前往挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1703,
+                "y": 1287
+            }
+        }
+    },
+    "前往挑战": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    939,
+                    620,
+                    330,
+                    97
+                ],
+                "expected": [
+                    "前往挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "作战开始",
+            "前往挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1958,
+                "y": 1284
+            }
+        }
+    },
+    "作战开始": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    939,
+                    620,
+                    330,
+                    97
+                ],
+                "expected": [
+                    "作战开始"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "进入战斗",
+            "作战开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2206,
+                "y": 1284
+            }
+        }
+    },
+    "全部打开": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    745,
+                    432,
+                    539,
+                    287
+                ],
+                "expected": [
+                    "全部打开"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 4000,
+        "next": [
+            "收获刻印"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2994,
+                "y": 1433
+            }
+        }
+    },
+    "品质升级": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    456,
+                    74,
+                    367,
+                    150
+                ],
+                "expected": [
+                    "品质升级"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 2996,
+                "y": 1141
+            }
+        }
+    },
+    "点击空白区域关闭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    399,
+                    599,
+                    486,
+                    115
+                ],
+                "expected": [
+                    "点击空白区域关闭"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2500,
+        "$__mpe_code": {
+            "position": {
+                "x": 3644,
+                "y": 1585
+            }
+        }
+    },
+    "再次挑战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    751,
+                    451,
+                    529,
+                    269
+                ],
+                "expected": [
+                    "再次挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "进入战斗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2458,
+                "y": 1503
+            }
+        }
+    },
+    "进入战斗": {
+        "next": [
+            "战斗结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2466,
+                "y": 1335
+            }
+        }
+    },
+    "战斗结束": {
+        "timeout": -1,
+        "rate_limit": 3000,
+        "next": [
+            "[JumpBack]品质升级",
+            "全部打开"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2716,
+                "y": 1304
+            }
+        }
+    },
+    "指定刻印": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    262,
+                    538,
+                    788,
+                    171
+                ],
+                "expected": [
+                    "绝不手下留情"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 4090,
+                "y": 1331
+            }
+        }
+    },
+    "收获刻印": {
+        "next": [
+            "[JumpBack]刻印碎片",
+            "指定刻印",
+            "[JumpBack]点击空白区域关闭",
+            "指定刻印定向",
+            "再次挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3298,
+                "y": 1493
+            }
+        }
+    },
+    "刻印碎片": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    262,
+                    538,
+                    788,
+                    171
+                ],
+                "expected": [
+                    "碎片"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2500,
+        "$__mpe_code": {
+            "position": {
+                "x": 3664,
+                "y": 1211
+            }
+        }
+    },
+    "指定刻印定向": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    48,
+                    45,
+                    1235,
+                    491
+                ],
+                "expected": [
+                    "定向"
+                ]
+            }
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 4089,
+                "y": 1611
+            }
+        }
+    },
+    "刷体力": {
+        "enabled": true,
+        "next": [
+            "体力清刻印"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 343,
+                "y": 1948
+            }
+        }
+    },
+    "体力清刻印": {
+        "next": [
+            "战斗_副本1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 589,
+                "y": 1948
+            }
+        }
+    },
+    "战斗_副本1": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1022,
+                    595,
+                    250,
+                    105
+                ],
+                "expected": [
+                    "战斗"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "试炼_副本1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 833,
+                "y": 1884
+            }
+        }
+    },
+    "试炼_副本1": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1,
+                    625,
+                    1280,
+                    92
+                ],
+                "expected": [
+                    "试炼"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "异变之境"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1091,
+                "y": 1881
+            }
+        }
+    },
+    "异变之境": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    6,
+                    141,
+                    1275,
+                    448
+                ],
+                "expected": [
+                    "异变之境"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "奇境"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1351,
+                "y": 1879
+            }
+        }
+    },
+    "奇境": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    59,
+                    403,
+                    288,
+                    206
+                ],
+                "expected": [
+                    "奇境"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "未定奇境-难度V"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1603,
+                "y": 1878
+            }
+        }
+    },
+    "未定奇境挑战": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    845,
+                    576,
+                    428,
+                    134
+                ],
+                "expected": [
+                    "挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "[JumpBack]未定奇境使用道具_副本1",
+            "未定奇境作战开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2126,
+                "y": 1898
+            }
+        }
+    },
+    "未定奇境进入战斗": {
+        "next": [
+            "未定奇境战斗结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2666,
+                "y": 1951
+            }
+        }
+    },
+    "未定奇境战斗结束": {
+        "timeout": -1,
+        "rate_limit": 3000,
+        "next": [
+            "未定奇境点击任意"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2942,
+                "y": 1936
+            }
+        }
+    },
+    "未定奇境点击任意": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    798,
+                    575,
+                    387,
+                    130
+                ],
+                "expected": [
+                    "点击任意处继续"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "未定奇境再次挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3222,
+                "y": 1936
+            }
+        }
+    },
+    "未定奇境再次挑战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    768,
+                    527,
+                    512,
+                    162
+                ],
+                "expected": [
+                    "再次挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "rate_limit": 3000,
+        "next": [
+            "未定奇境使用道具",
+            "未定奇境进入战斗成功"
+        ],
+        "on_error": [
+            "新建节点65"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3500,
+                "y": 1912
+            }
+        }
+    },
+    "未定奇境使用道具": {
+        "max_hit": 48,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    499,
+                    514,
+                    307,
+                    113
+                ],
+                "template": [
+                    "体力药.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "未定奇境使用道具关闭弹窗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3781,
+                "y": 1863
+            }
+        }
+    },
+    "未定奇境使用道具关闭弹窗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1178,
+                    8,
+                    84,
+                    62
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "未定奇境再次挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4042,
+                "y": 1856
+            }
+        }
+    },
+    "未定奇境再次战斗结束": {
+        "next": [
+            "未定奇境战斗结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4071,
+                "y": 2216
+            }
+        }
+    },
+    "未定奇境-难度V": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    2,
+                    524,
+                    159,
+                    147
+                ],
+                "template": [
+                    "未定奇境-难度V.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "未定奇境挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1867,
+                "y": 1920
+            }
+        }
+    },
+    "未定奇境作战开始": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    939,
+                    620,
+                    330,
+                    97
+                ],
+                "expected": [
+                    "作战开始"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "未定奇境进入战斗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2386,
+                "y": 1904
+            }
+        }
+    },
+    "新建节点65": {
+        "$__mpe_code": {
+            "position": {
+                "x": 3780,
+                "y": 2446
+            }
+        }
+    },
+    "未定奇境使用道具_副本1": {
+        "max_hit": 2,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    499,
+                    514,
+                    307,
+                    113
+                ],
+                "template": [
+                    "体力药.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "未定奇境使用道具关闭弹窗_副本1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2424,
+                "y": 2321
+            }
+        }
+    },
+    "未定奇境使用道具关闭弹窗_副本1": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1178,
+                    8,
+                    84,
+                    62
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "未定奇境挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2668,
+                "y": 2323
+            }
+        }
+    },
+    "领取邮件背包已满": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    374,
+                    161,
+                    496,
+                    58
+                ],
+                "expected": [
+                    "背包已满，请清理背包后领取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": 1548,
+                "y": 196
+            }
+        }
+    },
+    "未定奇境进入战斗成功": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1189,
+                    12,
+                    64,
+                    76
+                ],
+                "expected": [
+                    "ESC"
+                ]
+            }
+        },
+        "next": [
+            "未定奇境再次战斗结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3780,
+                "y": 2196
             }
         }
     }
