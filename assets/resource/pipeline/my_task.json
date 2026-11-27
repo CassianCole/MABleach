@@ -1,26 +1,537 @@
 {
-    "MyTask1": {},
-    "MyTask2": {},
-    "MyTask3": {},
-    "FindSmallestNumber": {
-        "recognition": "Custom",
-        "custom_recognition": "find_smallest_number",
-        "custom_recognition_param": {
-            "candidate_rois": [
-                [100, 100, 200, 100],
-                [300, 100, 200, 100]
-            ]
-        },
-        "action": "Custom",
-        "custom_action": "click_target",
-        "custom_action_param": {
-            "target": [10, 20]
+    "$__mpe_config_my_task.json": {
+        "$__mpe_code": {
+            "prefix": "",
+            "coordinateMode": "absolute-v1",
+            "savedViewport": {
+                "x": 388,
+                "y": 155,
+                "zoom": 0.66
+            },
+            "filename": "my_task.json",
+            "version": "v2.1.3"
         }
     },
-    "RecognizeNumber": {
-        "recognition": "OCR"
+    "开始": {
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]关闭弹窗_任意",
+            "进入游戏",
+            "回到主页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -453,
+                "y": 557
+            }
+        }
     },
-    "OcrTask": {
-        "recognition": "OCR"
+    "进入游戏": {
+        "max_hit": 5,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    576,
+                    575,
+                    128,
+                    39
+                ],
+                "expected": [
+                    "进入游戏"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 5000,
+        "next": [
+            "进入游戏",
+            "主页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -33,
+                "y": 375
+            }
+        }
+    },
+    "菜单红点": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1152,
+                    7,
+                    125,
+                    102
+                ],
+                "template": [
+                    "菜单.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "菜单红点",
+            "[JumpBack]邮件红点",
+            "[JumpBack]恭喜获得",
+            "[JumpBack]商店红点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 653,
+                "y": 292
+            }
+        }
+    },
+    "邮件红点": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1142,
+                    304,
+                    138,
+                    109
+                ],
+                "template": [
+                    "邮件红点.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "领取邮件",
+            "邮件红点",
+            "[JumpBack]恭喜获得"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 984,
+                "y": 161
+            }
+        }
+    },
+    "领取邮件": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    14,
+                    606,
+                    256,
+                    90
+                ],
+                "expected": [
+                    "全部领取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "领取邮件",
+            "[JumpBack]恭喜获得"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1280,
+                "y": 176
+            }
+        }
+    },
+    "恭喜获得": {
+        "max_hit": 50,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "点击空白区域关闭",
+                    "点击继续"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": 1309,
+                "y": -580
+            }
+        }
+    },
+    "惊喜发现": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    81,
+                    12,
+                    1181,
+                    452
+                ],
+                "template": [
+                    "惊喜发现.png"
+                ],
+                "green_mask": true,
+                "method": 5,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "领取惊喜发现",
+            "关闭惊喜发现"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1659,
+                "y": -589
+            }
+        }
+    },
+    "领取惊喜发现": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    129,
+                    520,
+                    1043,
+                    132
+                ],
+                "template": [
+                    "领取惊喜发现.png"
+                ],
+                "threshold": [
+                    0.7
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": 2047,
+                "y": -531
+            }
+        }
+    },
+    "关闭惊喜发现": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1131,
+                    10,
+                    133,
+                    124
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true,
+                "method": 5,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": 2043,
+                "y": -159
+            }
+        }
+    },
+    "商店红点": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    806,
+                    13,
+                    391,
+                    698
+                ],
+                "template": [
+                    "商店红点.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "商店红点",
+            "[JumpBack]恭喜获得",
+            "消除红点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 983,
+                "y": 634
+            }
+        }
+    },
+    "回到主页": {
+        "next": [
+            "[JumpBack]领取月卡",
+            "[JumpBack]惊喜发现",
+            "[JumpBack]恭喜获得",
+            "[JumpBack]回到主页1",
+            "[JumpBack]关闭菜单",
+            "[JumpBack]关闭弹窗_任意",
+            "主页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -32,
+                "y": 734
+            }
+        }
+    },
+    "主页": {
+        "next": [
+            "[JumpBack]领取月卡",
+            "菜单红点",
+            "[JumpBack]惊喜发现",
+            "[JumpBack]恭喜获得"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 321,
+                "y": 558
+            }
+        }
+    },
+    "关闭菜单": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1160,
+                    20,
+                    121,
+                    74
+                ],
+                "template": [
+                    "关闭菜单.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": -550,
+                "y": 930
+            }
+        }
+    },
+    "关闭弹窗_任意": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    30,
+                    14,
+                    1248,
+                    669
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true,
+                "method": 5
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": -556,
+                "y": 1676
+            }
+        }
+    },
+    "回到主页1": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    116,
+                    4,
+                    121,
+                    73
+                ],
+                "template": [
+                    "回到主页1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": -548,
+                "y": 1297
+            }
+        }
+    },
+    "消除红点": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "红点2.png",
+                    "红点3.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -40,
+                    10,
+                    0,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "消除红点",
+            "[JumpBack]商店活动"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1323,
+                "y": 695
+            }
+        }
+    },
+    "商店活动": {
+        "next": [
+            "[JumpBack]焕新秘宝_免费单抽"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1646,
+                "y": 715
+            }
+        }
+    },
+    "焕新秘宝_免费单抽": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    945,
+                    505,
+                    331,
+                    147
+                ],
+                "template": [
+                    "焕新秘宝_免费单抽.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]恭喜获得"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1948,
+                "y": 701
+            }
+        }
+    },
+    "领取月卡": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    464,
+                    148,
+                    309,
+                    156
+                ],
+                "expected": [
+                    "月卡会员"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": 761,
+                "y": -612
+            }
+        }
     }
 }
