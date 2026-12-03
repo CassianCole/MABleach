@@ -1,0 +1,376 @@
+{
+    "$__mpe_config_stamina_skill.json": {
+        "$__mpe_code": {
+            "prefix": "",
+            "coordinateMode": "absolute-v1",
+            "savedViewport": {
+                "x": -542,
+                "y": 36,
+                "zoom": 0.41
+            },
+            "filename": "stamina_skill.json",
+            "version": "v2.1.3"
+        }
+    },
+    "刷角色材料": {
+        "next": [
+            "刷角色材料Go",
+            "[JumpBack]回到主页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1641,
+                "y": 335
+            }
+        }
+    },
+    "刷角色材料Go": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1022,
+                    595,
+                    250,
+                    105
+                ],
+                "expected": [
+                    "战斗"
+                ]
+            }
+        },
+        "next": [
+            "战斗skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1911,
+                "y": 326
+            }
+        }
+    },
+    "$__mpe_external_回到主页_stamina_skill.json": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1645,
+                "y": 534
+            }
+        }
+    },
+    "战斗skill": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1022,
+                    595,
+                    250,
+                    105
+                ],
+                "expected": [
+                    "战斗"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "战斗skill",
+            "物资skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2161,
+                "y": 329
+            }
+        }
+    },
+    "物资skill": {
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1,
+                    625,
+                    1280,
+                    92
+                ],
+                "expected": [
+                    "物资"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "技能材料skill",
+            "养成解放skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2395,
+                "y": 330
+            }
+        }
+    },
+    "技能材料skill": {
+        "enabled": false,
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1010,
+                    68,
+                    253,
+                    197
+                ],
+                "expected": [
+                    "学院"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "技能材料skill",
+            "系别skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2666,
+                "y": 325
+            }
+        }
+    },
+    "养成解放skill": {
+        "enabled": false,
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    0,
+                    93,
+                    262,
+                    200
+                ],
+                "expected": [
+                    "养成解放"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "角色晋级材料skill",
+            "武器晋级材料skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2667,
+                "y": 673
+            }
+        }
+    },
+    "角色晋级材料skill": {
+        "enabled": false,
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    243,
+                    66,
+                    969,
+                    420
+                ],
+                "expected": [
+                    "空座守备"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "角色晋级材料skill",
+            "系别skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2915,
+                "y": 696
+            }
+        }
+    },
+    "武器晋级材料skill": {
+        "enabled": false,
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    243,
+                    66,
+                    969,
+                    420
+                ],
+                "expected": [
+                    "护廷演练"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "武器晋级材料skill",
+            "系别skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2909,
+                "y": 1044
+            }
+        }
+    },
+    "代理skill": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    247,
+                    529,
+                    1025,
+                    176
+                ],
+                "expected": [
+                    "代理"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "开始代理skill",
+            "返回skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3725,
+                "y": 513
+            }
+        }
+    },
+    "系别skill": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    333,
+                    80,
+                    918,
+                    110
+                ],
+                "expected": [
+                    "斩"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "开始代理skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3208,
+                "y": 660
+            }
+        }
+    },
+    "返回skill": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    199,
+                    410,
+                    938,
+                    242
+                ],
+                "expected": [
+                    "返回"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 3984,
+                "y": 717
+            }
+        }
+    },
+    "再次代理skill": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    199,
+                    410,
+                    938,
+                    242
+                ],
+                "expected": [
+                    "再次代理"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "开始代理skill",
+            "返回skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3723,
+                "y": 800
+            }
+        }
+    },
+    "开始代理skill": {
+        "next": [
+            "代理skill",
+            "再次代理skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3459,
+                "y": 698
+            }
+        }
+    }
+}

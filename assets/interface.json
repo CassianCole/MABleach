@@ -59,17 +59,19 @@
     //     ]
     // },
     "task": [
-        {
-            "name": "普通任务",
-            "entry": "开始"
-        },
         // {
-        //     "name": "选项任务",
-        //     "entry": "MyTask2",
-        //     "option": [
-        //         "任务选项1"
-        //     ]
+        //     "name": "普通任务",
+        //     "entry": "开始"
         // },
+        {
+            "name": "刷角色材料",
+            "entry": "刷角色材料",
+            "option": [
+                "角色系别",
+                "材料类型",
+                "刷取次数"
+            ]
+        },
         // {
         //     "name": "参数任务",
         //     "entry": "MyTask3",
@@ -83,27 +85,117 @@
         //     "entry": "FindSmallestNumber"
         // }
     ],
-    // "option": {
-    //     "任务选项1": {
-    //         "type": "select",
-    //         "cases": [
-    //             {
-    //                 "name": "文本1",
-    //                 "pipeline_override": {
-    //                     "OcrTask": {
-    //                         "text": "文本1"
-    //                     }
-    //                 }
-    //             },
-    //             {
-    //                 "name": "文本2",
-    //                 "pipeline_override": {
-    //                     "OcrTask": {
-    //                         "text": "文本2"
-    //                     }
-    //                 }
-    //             }
-    //         ]
-    //     }
-    // }
+    "option": {
+        "角色系别": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "斩",
+                    "pipeline_override": {
+                        "系别skill": {
+                            "expected": "斩"
+                        }
+                    }
+                },
+                {
+                    "name": "打",
+                    "pipeline_override": {
+                        "系别skill": {
+                            "expected": "打"
+                        }
+                    }
+                },
+                {
+                    "name": "突",
+                    "pipeline_override": {
+                        "系别skill": {
+                            "expected": "突"
+                        }
+                    }
+                },
+                {
+                    "name": "灵",
+                    "pipeline_override": {
+                        "系别skill": {
+                            "expected": "灵"
+                        }
+                    }
+                },
+                {
+                    "name": "技",
+                    "pipeline_override": {
+                        "系别skill": {
+                            "expected": "技"
+                        }
+                    }
+                }
+            ]
+        },
+        "材料类型": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "技能书",
+                    "pipeline_override": {
+                        "技能材料skill": {
+                            "enabled": true
+                        },
+                        "养成解放skill": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "角色晋级",
+                    "pipeline_override": {
+                        "技能材料skill": {
+                            "enabled": false
+                        },
+                        "养成解放skill": {
+                            "enabled": true
+                        },
+                        "角色晋级材料skill": {
+                            "enabled": true
+                        },
+                        "武器晋级材料skill": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "武器晋级",
+                    "pipeline_override": {
+                        "技能材料skill": {
+                            "enabled": false
+                        },
+                        "养成解放skill": {
+                            "enabled": true
+                        },
+                        "角色晋级材料skill": {
+                            "enabled": false
+                        },
+                        "武器晋级材料skill": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "刷取次数": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "开始代理skill次数",
+                    "default": "5",
+                    "pipeline_type": "int",
+                    "verify": "^\\d+$"
+                }
+            ],
+            "pipeline_override": {
+                "开始代理skill": {
+                    "max_hit": "{开始代理skill次数}"
+                }
+            }
+        }
+    }
 }
