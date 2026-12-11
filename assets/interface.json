@@ -59,19 +59,35 @@
     //     ]
     // },
     "task": [
-        // {
-        //     "name": "普通任务",
-        //     "entry": "开始"
-        // },
+        {
+            "name": "领邮件体力日常",
+            "entry": "领邮件体力日常"
+        },
         {
             "name": "刷角色材料",
             "entry": "刷角色材料",
             "option": [
                 "角色系别",
                 "材料类型",
-                "刷取次数"
+                "刷取次数skill",
+                "体力不足时使用体力药skill"
             ]
         },
+        {
+            "name": "刷虚群净化",
+            "entry": "刷虚群净化",
+            "option": [
+                "印记类型",
+                "体力不足时使用体力药Xu"
+            ]
+        },
+        {
+            "name": "刷角色刻印",
+            "entry": "刷角色刻印",
+            "option": [
+                "使用体力药Card"
+            ]
+        }
         // {
         //     "name": "参数任务",
         //     "entry": "MyTask3",
@@ -181,8 +197,9 @@
                 }
             ]
         },
-        "刷取次数": {
+        "刷取次数skill": {
             "type": "input",
+            "label": "刷取次数",
             "inputs": [
                 {
                     "name": "开始代理skill次数",
@@ -194,6 +211,116 @@
             "pipeline_override": {
                 "开始代理skill": {
                     "max_hit": "{开始代理skill次数}"
+                }
+            }
+        },
+        "体力不足时使用体力药skill": {
+            "type": "switch",
+            "label": "体力不足时使用体力药",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "是",
+                    "pipeline_override": {
+                        "使用体力skill": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "否",
+                    "pipeline_override": {
+                        "使用体力skill": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "印记类型": {
+            "type": "checkbox",
+            "default_case": [
+                "强攻印记",
+                "战术印记"
+            ],
+            "min_count": 1,
+            "max_count": 2,
+            "cases": [
+                {
+                    "name": "强攻印记",
+                    "pipeline_override": {
+                        "强攻印记Xu": {
+                            "enabled": true
+                        },
+                        "强攻印记1Xu": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "战术印记",
+                    "pipeline_override": {
+                        "战术印记Xu": {
+                            "enabled": true
+                        },
+                        "战术印记1Xu": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "支援印记",
+                    "pipeline_override": {
+                        "支援印记Xu": {
+                            "enabled": true
+                        },
+                        "支援印记1Xu": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "体力不足时使用体力药Xu": {
+            "type": "switch",
+            "label": "体力不足时使用体力药",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "label": "是",
+                    "pipeline_override": {
+                        "使用体力Xu": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "label": "否",
+                    "pipeline_override": {
+                        "使用体力Xu": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "使用体力药Card": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "使用体力药Card次数",
+                    "label": "使用体力药",
+                    "default": "0",
+                    "pipeline_type": "int",
+                    "verify": "^\\d+$",
+                    "pattern_msg": "请输入大于等于 0 的整数"
+                }
+            ],
+            "pipeline_override": {
+                "使用体力Card": {
+                    "max_hit": "{使用体力药Card次数}"
                 }
             }
         }

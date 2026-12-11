@@ -1,0 +1,1443 @@
+{
+    "$__mpe_config_menu_clean.json": {
+        "$__mpe_code": {
+            "prefix": "",
+            "coordinateMode": "absolute-v1",
+            "savedViewport": {
+                "x": -3086,
+                "y": -2382,
+                "zoom": 1.52
+            },
+            "filename": "menu_clean.json",
+            "version": "v2.1.3"
+        }
+    },
+    "领邮件体力日常": {
+        "next": [
+            "领邮件体力日常Go",
+            "[JumpBack]回到主页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 432,
+                "y": 198
+            }
+        }
+    },
+    "领邮件体力日常Go": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1022,
+                    595,
+                    250,
+                    105
+                ],
+                "expected": [
+                    "战斗"
+                ]
+            }
+        },
+        "next": [
+            "菜单红点1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 685,
+                "y": 199
+            }
+        }
+    },
+    "$__mpe_external_回到主页_menu_clean.json": {
+        "$__mpe_code": {
+            "position": {
+                "x": 432,
+                "y": 404
+            }
+        }
+    },
+    "菜单红点1": {
+        "max_hit": 10,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1152,
+                    7,
+                    125,
+                    102
+                ],
+                "template": [
+                    "菜单.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "菜单红点1",
+            "菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 935,
+                "y": 188
+            }
+        }
+    },
+    "菜单界面1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    713,
+                    0,
+                    346,
+                    153
+                ],
+                "expected": [
+                    "Menu"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]邮件红点1",
+            "[JumpBack]商店红点2",
+            "[JumpBack]好友红点",
+            "[JumpBack]公会红点",
+            "[JumpBack]合成红点",
+            "[JumpBack]派遣红点",
+            "关闭弹窗_任意"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1201,
+                "y": 250
+            }
+        }
+    },
+    "邮件红点1": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1142,
+                    304,
+                    138,
+                    109
+                ],
+                "template": [
+                    "邮件红点.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "领取邮件1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1468,
+                "y": 154
+            }
+        }
+    },
+    "领取邮件1": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    14,
+                    606,
+                    256,
+                    90
+                ],
+                "expected": [
+                    "全部领取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "领取邮件背包已满1",
+            "领取邮件暂无邮件1",
+            "领取邮件1",
+            "[JumpBack]恭喜获得"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1723,
+                "y": 154
+            }
+        }
+    },
+    "领取邮件背包已满1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    374,
+                    161,
+                    496,
+                    58
+                ],
+                "expected": [
+                    "背包已满，请清理背包后领取"
+                ]
+            }
+        },
+        "next": [
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1977,
+                "y": 149
+            }
+        }
+    },
+    "回退至菜单界面1": {
+        "max_hit": 20,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    12,
+                    9,
+                    95,
+                    69
+                ],
+                "template": [
+                    "回退1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "菜单界面1_副本1",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2685,
+                "y": 658
+            }
+        }
+    },
+    "领取邮件暂无邮件1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    374,
+                    161,
+                    496,
+                    58
+                ],
+                "expected": [
+                    "暂无可领取邮件"
+                ]
+            }
+        },
+        "next": [
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1976,
+                "y": 372
+            }
+        }
+    },
+    "$__mpe_external_恭喜获得_menu_clean.json": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2392,
+                "y": 120
+            }
+        }
+    },
+    "菜单界面1_副本1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    713,
+                    0,
+                    346,
+                    153
+                ],
+                "expected": [
+                    "Menu"
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2967,
+                "y": 657
+            }
+        }
+    },
+    "灵玉特供1": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    27,
+                    106,
+                    215,
+                    542
+                ],
+                "expected": [
+                    "灵玉特供"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "免费购买体力1",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1717,
+                "y": 543
+            }
+        }
+    },
+    "免费购买体力1": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    247,
+                    102,
+                    789,
+                    513
+                ],
+                "expected": [
+                    "免费"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "免费购买体力1",
+            "[JumpBack]恭喜获得",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2244,
+                "y": 572
+            }
+        }
+    },
+    "$__mpe_external_关闭弹窗_任意_menu_clean.json": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1455,
+                "y": 2376
+            },
+            "extra_positions": [
+                {
+                    "x": 3065,
+                    "y": 1675
+                }
+            ]
+        }
+    },
+    "好友一键领取": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    548,
+                    602,
+                    710,
+                    93
+                ],
+                "expected": [
+                    "一键领取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]恭喜获得",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1971,
+                "y": 938
+            }
+        }
+    },
+    "好友一键赠送": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    548,
+                    602,
+                    710,
+                    93
+                ],
+                "expected": [
+                    "一键赠送"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "好友一键领取"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1714,
+                "y": 935
+            }
+        }
+    },
+    "商店红点2": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    806,
+                    13,
+                    391,
+                    698
+                ],
+                "expected": [
+                    "商店"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "灵玉特供1",
+            "[JumpBack]商店月卡"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1465,
+                "y": 545
+            }
+        }
+    },
+    "好友红点": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    806,
+                    13,
+                    391,
+                    698
+                ],
+                "expected": [
+                    "好友"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "好友一键赠送"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1464,
+                "y": 930
+            }
+        }
+    },
+    "公会红点": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    806,
+                    13,
+                    391,
+                    698
+                ],
+                "expected": [
+                    "公会"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1463,
+                "y": 1261
+            }
+        }
+    },
+    "公会挑战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    811,
+                    423,
+                    455,
+                    276
+                ],
+                "expected": [
+                    "公会挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会挑战0次",
+            "公会挑战挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1717,
+                "y": 1270
+            }
+        }
+    },
+    "公会挑战挑战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    910,
+                    599,
+                    261,
+                    59
+                ],
+                "expected": [
+                    "挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会挑战战斗界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1975,
+                "y": 1267
+            }
+        }
+    },
+    "公会挑战战斗界面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    986,
+                    5,
+                    270,
+                    95
+                ],
+                "expected": [
+                    "小队预设"
+                ]
+            }
+        },
+        "next": [
+            "公会挑战作战开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2228,
+                "y": 1275
+            }
+        }
+    },
+    "公会挑战作战开始": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    939,
+                    620,
+                    330,
+                    97
+                ],
+                "expected": [
+                    "作战开始"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 8000,
+        "timeout": 30000,
+        "rate_limit": 5000,
+        "next": [
+            "公会挑战作战开始",
+            "公会挑战战斗中"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2484,
+                "y": 1246
+            }
+        }
+    },
+    "公会挑战战斗中": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1005,
+                    15,
+                    264,
+                    81
+                ],
+                "expected": [
+                    "ESC"
+                ]
+            }
+        },
+        "timeout": -1,
+        "rate_limit": 5000,
+        "next": [
+            "公会挑战完成挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2766,
+                "y": 1256
+            }
+        }
+    },
+    "公会挑战完成挑战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    853,
+                    525,
+                    401,
+                    165
+                ],
+                "expected": [
+                    "完成挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "回退至主界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3030,
+                "y": 1278
+            }
+        }
+    },
+    "回退至主界面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    12,
+                    9,
+                    95,
+                    69
+                ],
+                "template": [
+                    "回退1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "菜单红点2"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3278,
+                "y": 1256
+            }
+        }
+    },
+    "菜单红点2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1152,
+                    7,
+                    125,
+                    102
+                ],
+                "template": [
+                    "菜单.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会红点_副本1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3530,
+                "y": 1256
+            }
+        }
+    },
+    "公会挑战0次": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    875,
+                    545,
+                    346,
+                    114
+                ],
+                "expected": [
+                    "今日剩余挑战0次"
+                ]
+            }
+        },
+        "next": [
+            "公会奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1971,
+                "y": 1607
+            }
+        }
+    },
+    "公会奖励": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "公会奖励.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会奖励",
+            "公会奖励红点",
+            "关闭公会弹窗"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2219,
+                "y": 1597
+            }
+        }
+    },
+    "公会奖励红点": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "公会红点.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -100,
+                    30,
+                    0,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "领取公会奖励红点",
+            "[JumpBack]公会奖励红点向下滚动"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2484,
+                "y": 1630
+            }
+        }
+    },
+    "领取公会奖励红点": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "^领取$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "[JumpBack]恭喜获得",
+            "[JumpBack]关闭弹窗_任意",
+            "回退至公会页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2737,
+                "y": 1635
+            }
+        }
+    },
+    "公会奖励红点向下滚动": {
+        "max_hit": 10,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    550,
+                    520
+                ],
+                "end": [
+                    [
+                        550,
+                        350
+                    ]
+                ],
+                "duration": [
+                    300
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": 2740,
+                "y": 1853
+            }
+        }
+    },
+    "回退至公会页": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    12,
+                    9,
+                    95,
+                    69
+                ],
+                "template": [
+                    "回退1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会捐赠"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3060,
+                "y": 1767
+            }
+        }
+    },
+    "公会捐赠": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1078,
+                    615,
+                    145,
+                    79
+                ],
+                "expected": [
+                    "捐赠"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会捐赠",
+            "公会捐赠金币"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3315,
+                "y": 1769
+            }
+        }
+    },
+    "公会捐赠金币": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    495,
+                    507,
+                    282,
+                    109
+                ],
+                "expected": [
+                    "10000"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "今日已捐献",
+            "公会捐赠金币",
+            "公会捐赠金币确定"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3580,
+                "y": 1767
+            }
+        }
+    },
+    "公会红点_副本1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    806,
+                    13,
+                    391,
+                    698
+                ],
+                "expected": [
+                    "公会"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3781,
+                "y": 1271
+            }
+        }
+    },
+    "公会活跃度奖励": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    290,
+                    124,
+                    150,
+                    80
+                ],
+                "expected": [
+                    "200"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]恭喜获得",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4129,
+                "y": 1788
+            }
+        }
+    },
+    "今日已捐献": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    526,
+                    153,
+                    221,
+                    70
+                ],
+                "expected": [
+                    "今日已捐献"
+                ]
+            }
+        },
+        "next": [
+            "公会活跃度奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3580,
+                "y": 2101
+            }
+        }
+    },
+    "关闭公会弹窗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    30,
+                    14,
+                    1248,
+                    669
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "回退至公会页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2219,
+                "y": 1903
+            }
+        }
+    },
+    "合成红点": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    806,
+                    13,
+                    391,
+                    698
+                ],
+                "expected": [
+                    "合成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "刻印转换"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1455,
+                "y": 1601
+            }
+        }
+    },
+    "刻印转换": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    18,
+                    120,
+                    236,
+                    224
+                ],
+                "expected": [
+                    "刻印转换"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1703,
+                "y": 1602
+            }
+        }
+    },
+    "派遣红点": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    806,
+                    13,
+                    391,
+                    698
+                ],
+                "expected": [
+                    "派遣"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "派遣领取",
+            "派遣刷新",
+            "一键派遣",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1458,
+                "y": 1938
+            }
+        }
+    },
+    "派遣领取": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    22,
+                    574,
+                    227,
+                    86
+                ],
+                "expected": [
+                    "一键领取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]恭喜获得",
+            "派遣刷新",
+            "一键派遣",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1702,
+                "y": 1937
+            }
+        }
+    },
+    "派遣刷新": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1174,
+                    77,
+                    75,
+                    38
+                ],
+                "expected": [
+                    "免费"
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "B级委托",
+            "[JumpBack]派遣向下滚动",
+            "一键派遣",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1954,
+                "y": 2236
+            }
+        }
+    },
+    "B级委托": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    11,
+                    86,
+                    135,
+                    594
+                ],
+                "template": [
+                    "B级委托.png"
+                ],
+                "threshold": [
+                    0.9
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "B级委托刷新"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2216,
+                "y": 2235
+            }
+        }
+    },
+    "派遣向下滚动": {
+        "max_hit": 3,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    130,
+                    430
+                ],
+                "end": [
+                    [
+                        130,
+                        300
+                    ]
+                ],
+                "duration": [
+                    300
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "$__mpe_code": {
+            "position": {
+                "x": 2215,
+                "y": 2551
+            }
+        }
+    },
+    "B级委托刷新": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1174,
+                    77,
+                    75,
+                    38
+                ],
+                "expected": [
+                    "免费"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "派遣刷新",
+            "一键派遣",
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2466,
+                "y": 2237
+            }
+        }
+    },
+    "一键派遣": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    22,
+                    574,
+                    227,
+                    86
+                ],
+                "expected": [
+                    "一键派遣"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "回退至菜单界面1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2724,
+                "y": 2238
+            }
+        }
+    },
+    "公会捐赠金币确定": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    747,
+                    472,
+                    213,
+                    87
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "公会捐赠金币确定",
+            "[JumpBack]恭喜获得",
+            "公会活跃度奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3855,
+                "y": 1771
+            }
+        }
+    },
+    "商店月卡": {
+        "max_hit": 3,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    27,
+                    106,
+                    215,
+                    542
+                ],
+                "expected": [
+                    "月卡会员"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 1972,
+                "y": 595
+            }
+        }
+    }
+}

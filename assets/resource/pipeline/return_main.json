@@ -6,7 +6,6 @@
             "[JumpBack]惊喜发现",
             "[JumpBack]恭喜获得",
             "[JumpBack]回到主页1",
-            "[JumpBack]关闭菜单",
             "[JumpBack]关闭弹窗_任意",
             "主页空Next"
         ],
@@ -189,34 +188,6 @@
             }
         }
     },
-    "关闭菜单": {
-        "max_hit": 3,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1160,
-                    20,
-                    121,
-                    74
-                ],
-                "template": [
-                    "关闭菜单.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 1500,
-        "$__mpe_code": {
-            "position": {
-                "x": -715,
-                "y": 486
-            }
-        }
-    },
     "关闭弹窗_任意": {
         "max_hit": 3,
         "recognition": {
@@ -231,8 +202,7 @@
                 "template": [
                     "关闭弹窗1.png"
                 ],
-                "green_mask": true,
-                "method": 5
+                "green_mask": true
             }
         },
         "action": {
@@ -251,9 +221,9 @@
             "prefix": "",
             "coordinateMode": "absolute-v1",
             "savedViewport": {
-                "x": 906,
-                "y": 28,
-                "zoom": 0.66
+                "x": 1139,
+                "y": -656,
+                "zoom": 1
             },
             "filename": "return_main.json",
             "version": "v2.1.3"

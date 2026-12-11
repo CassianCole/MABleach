@@ -4,9 +4,9 @@
             "prefix": "",
             "coordinateMode": "absolute-v1",
             "savedViewport": {
-                "x": -542,
-                "y": 36,
-                "zoom": 0.41
+                "x": -1981,
+                "y": 166,
+                "zoom": 0.66
             },
             "filename": "stamina_skill.json",
             "version": "v2.1.3"
@@ -76,7 +76,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 1500,
         "next": [
             "战斗skill",
             "物资skill"
@@ -107,7 +107,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 800,
         "next": [
             "技能材料skill",
             "养成解放skill"
@@ -139,7 +139,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 1000,
         "next": [
             "技能材料skill",
             "系别skill"
@@ -171,7 +171,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 1000,
         "next": [
             "角色晋级材料skill",
             "武器晋级材料skill"
@@ -203,7 +203,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 1000,
         "next": [
             "角色晋级材料skill",
             "系别skill"
@@ -235,7 +235,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 1000,
         "next": [
             "武器晋级材料skill",
             "系别skill"
@@ -265,15 +265,16 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 1000,
         "next": [
+            "体力不足skill",
             "开始代理skill",
             "返回skill"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3725,
-                "y": 513
+                "x": 3723,
+                "y": 504
             }
         }
     },
@@ -295,7 +296,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 800,
         "next": [
             "开始代理skill"
         ],
@@ -326,8 +327,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 3984,
-                "y": 717
+                "x": 4226,
+                "y": 691
             }
         }
     },
@@ -349,7 +350,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
+        "post_delay": 1000,
         "next": [
             "开始代理skill",
             "返回skill"
@@ -370,6 +371,150 @@
             "position": {
                 "x": 3459,
                 "y": 698
+            }
+        }
+    },
+    "体力不足skill": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    541,
+                    134,
+                    198,
+                    73
+                ],
+                "expected": [
+                    "使用道具"
+                ]
+            }
+        },
+        "next": [
+            "使用体力skill",
+            "关闭弹窗skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3962,
+                "y": 354
+            }
+        }
+    },
+    "使用体力skill": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    499,
+                    514,
+                    307,
+                    113
+                ],
+                "template": [
+                    "体力药.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "关闭弹窗skill_副本1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4226,
+                "y": 94
+            }
+        }
+    },
+    "关闭弹窗skill": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1178,
+                    8,
+                    84,
+                    62
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "返回skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4227,
+                "y": 372
+            }
+        }
+    },
+    "关闭弹窗skill_副本1": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1178,
+                    8,
+                    84,
+                    62
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "代理skill_副本1"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4477,
+                "y": 97
+            }
+        }
+    },
+    "代理skill_副本1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    247,
+                    529,
+                    1025,
+                    176
+                ],
+                "expected": [
+                    "代理"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "开始代理skill"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4718,
+                "y": 97
             }
         }
     }
