@@ -4,9 +4,9 @@
             "prefix": "",
             "coordinateMode": "absolute-v1",
             "savedViewport": {
-                "x": -2775,
-                "y": -308,
-                "zoom": 0.87
+                "x": -29,
+                "y": 196,
+                "zoom": 0.25
             },
             "filename": "stamina_card.json",
             "version": "v2.1.3"
@@ -231,7 +231,8 @@
         "post_delay": 1000,
         "next": [
             "挑战Card",
-            "作战开始Card"
+            "作战开始Card",
+            "体力不足Card"
         ],
         "$__mpe_code": {
             "position": {
@@ -305,37 +306,27 @@
     },
     "体力不足Card": {
         "recognition": {
-            "type": "ColorMatch",
+            "type": "OCR",
             "param": {
                 "roi": [
-                    1057,
-                    577,
-                    124,
-                    46
+                    541,
+                    134,
+                    198,
+                    73
                 ],
-                "lower": [
-                    [
-                        209,
-                        61,
-                        40
-                    ]
-                ],
-                "upper": [
-                    [
-                        253,
-                        86,
-                        64
-                    ]
+                "expected": [
+                    "使用道具"
                 ]
             }
         },
         "next": [
-            "尝试1XCard"
+            "关闭弹窗Card",
+            "使用体力Card"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3258,
-                "y": 94
+                "x": 3526,
+                "y": 293
             }
         }
     },
@@ -359,42 +350,12 @@
         },
         "post_delay": 1000,
         "next": [
-            "关闭弹窗Card_副本1"
+            "关闭弹窗Card1"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4795,
-                "y": 169
-            }
-        }
-    },
-    "关闭弹窗Card_副本1": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1178,
-                    8,
-                    84,
-                    62
-                ],
-                "template": [
-                    "关闭弹窗1.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 1000,
-        "next": [
-            "挑战Card_副本1"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 5039,
-                "y": 167
+                "x": 3803,
+                "y": 32
             }
         }
     },
@@ -427,8 +388,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3535,
-                "y": 216
+                "x": 4523,
+                "y": 282
             }
         }
     },
@@ -452,100 +413,12 @@
         },
         "post_delay": 500,
         "next": [
-            "空白区域Card_副本1"
+            "空白区域Card1"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3776,
-                "y": 220
-            }
-        }
-    },
-    "挑战Card_副本1": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    845,
-                    576,
-                    428,
-                    134
-                ],
-                "expected": [
-                    "挑战"
-                ],
-                "threshold": 0.9
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 1000,
-        "next": [
-            "挑战Card_副本1",
-            "体力不足Card_副本1",
-            "作战开始Card"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 4271,
-                "y": 225
-            }
-        }
-    },
-    "体力不足Card_副本1": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    541,
-                    134,
-                    198,
-                    73
-                ],
-                "expected": [
-                    "使用道具"
-                ]
-            }
-        },
-        "next": [
-            "使用体力Card",
-            "关闭弹窗Card_副本2"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 4547,
-                "y": 179
-            }
-        }
-    },
-    "关闭弹窗Card_副本2": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1178,
-                    8,
-                    84,
-                    62
-                ],
-                "template": [
-                    "关闭弹窗1.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 1000,
-        "next": [
-            "回到主页"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 4550,
-                "y": 429
+                "x": 4764,
+                "y": 286
             }
         }
     },
@@ -576,8 +449,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3255,
-                "y": 728
+                "x": 3526,
+                "y": 623
             }
         }
     },
@@ -603,8 +476,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3524,
-                "y": 733
+                "x": 3799,
+                "y": 640
             }
         }
     },
@@ -628,13 +501,12 @@
         },
         "post_delay": 2000,
         "next": [
-            "体力不足Card_副本2",
             "再次挑战Card"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3775,
-                "y": 732
+                "x": 4053,
+                "y": 649
             }
         }
     },
@@ -659,13 +531,14 @@
         "post_delay": 2000,
         "rate_limit": 3000,
         "next": [
+            "体力不足Card1",
             "再次挑战Card",
             "作战中Card"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4070,
-                "y": 1009
+                "x": 4319,
+                "y": 635
             }
         }
     },
@@ -693,8 +566,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4342,
-                "y": 730
+                "x": 5096,
+                "y": 653
             }
         }
     },
@@ -712,7 +585,6 @@
         },
         "post_delay": 500,
         "next": [
-            "体力不足Card",
             "挑战Card"
         ],
         "$__mpe_code": {
@@ -722,7 +594,94 @@
             }
         }
     },
-    "空白区域Card_副本1": {
+    "挑战Card1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    845,
+                    576,
+                    428,
+                    134
+                ],
+                "expected": [
+                    "挑战"
+                ],
+                "threshold": 0.9
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "挑战Card1",
+            "体力不足Card2",
+            "作战开始Card"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5256,
+                "y": 287
+            }
+        }
+    },
+    "体力不足Card2": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    541,
+                    134,
+                    198,
+                    73
+                ],
+                "expected": [
+                    "使用道具"
+                ]
+            }
+        },
+        "next": [
+            "关闭弹窗Card3"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5528,
+                "y": 294
+            }
+        }
+    },
+    "关闭弹窗Card3": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1178,
+                    8,
+                    84,
+                    62
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "回到主页"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5765,
+                "y": 269
+            }
+        }
+    },
+    "空白区域Card1": {
         "action": {
             "type": "Click",
             "param": {
@@ -736,48 +695,129 @@
         },
         "post_delay": 500,
         "next": [
-            "挑战Card_副本1"
+            "挑战Card1"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4012,
-                "y": 222
+                "x": 5000,
+                "y": 288
             }
         }
     },
-    "体力不足Card_副本2": {
+    "关闭弹窗Card": {
         "recognition": {
-            "type": "ColorMatch",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    986,
-                    538,
-                    233,
-                    50
+                    1178,
+                    8,
+                    84,
+                    62
                 ],
-                "lower": [
-                    [
-                        219,
-                        30,
-                        0
-                    ]
+                "template": [
+                    "关闭弹窗1.png"
                 ],
-                "upper": [
-                    [
-                        239,
-                        50,
-                        19
-                    ]
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "尝试1XCard"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 3801,
+                "y": 315
+            }
+        }
+    },
+    "关闭弹窗Card1": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1178,
+                    8,
+                    84,
+                    62
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "再次挑战Card",
+            "挑战Card"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4057,
+                "y": 20
+            }
+        }
+    },
+    "体力不足Card1": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    541,
+                    134,
+                    198,
+                    73
+                ],
+                "expected": [
+                    "使用道具"
                 ]
             }
         },
+        "next": [
+            "使用体力Card",
+            "关闭弹窗Card2"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 4578,
+                "y": 668
+            }
+        }
+    },
+    "关闭弹窗Card2": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1178,
+                    8,
+                    84,
+                    62
+                ],
+                "template": [
+                    "关闭弹窗1.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
         "next": [
             "挑战完成返回Card"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4073,
-                "y": 730
+                "x": 4846,
+                "y": 642
             }
         }
     }
